@@ -1,0 +1,11 @@
+{
+    "login": { "email": "test@example.com", "password": "password" },
+    "start": "/dashboard",
+    "steps": [
+        { "action": "click", "target": { "selector": "[data-test=\"sidebar-menu-button\"]" }, "note": "ユーザーメニュー", "caption": "左下のユーザー名を開く" },
+        { "action": "click", "target": { "selector": "[role=\"menu\"] a[href*=\"/settings/profile\"]" }, "note": "設定を開く", "caption": "設定画面へ移動", "waitForUrl": "**/settings/profile" },
+        { "action": "click", "target": { "selector": "nav a[href*=\"/settings/appearance\"]" }, "note": "外観の設定", "caption": "外観（Appearance）を選ぶ", "zoom": true, "waitForUrl": "**/settings/appearance" },
+        { "action": "click", "target": { "selector": "button:has(svg.lucide-moon)" }, "note": "ダークモードに切替", "caption": "「Dark」でダークモードに", "zoom": true },
+        { "action": "finish", "caption": "ダークモードに切り替わりました" }
+    ]
+}

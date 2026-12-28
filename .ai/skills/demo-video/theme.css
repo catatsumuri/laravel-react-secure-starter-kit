@@ -1,0 +1,49 @@
+/* The look of every demo video. Change it here; keep selectors under #demo- so the app is untouched. */
+:root {
+    --demo-accent: #e11d48;
+    --demo-accent-shadow: rgba(225, 29, 72, .3);
+    --demo-click: rgba(225, 29, 72, .35);
+    --demo-on-accent: #fff;
+    --demo-caption-bg: rgba(17, 24, 39, .92);
+    --demo-caption-dot: #f43f5e;
+    --demo-success: #059669;
+    --demo-success-dark: #047857;
+    --demo-success-ring: rgba(16, 185, 129, .25);
+    --demo-font: 'Noto Sans CJK JP', system-ui, sans-serif;
+    --demo-label-size: 14px;
+    --demo-caption-size: 22px;
+    --demo-success-size: 30px;
+}
+
+html { overflow: hidden !important; }
+
+#demo-annotation {
+    position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 2147482000;
+    filter: drop-shadow(0 2px 4px var(--demo-accent-shadow));
+}
+#demo-annotation .demo-frame { fill: none; stroke: var(--demo-accent); stroke-width: 3px; rx: 12px; }
+#demo-annotation .demo-line { stroke: var(--demo-accent); stroke-width: 3.5px; stroke-linecap: round; }
+#demo-annotation .demo-head { fill: var(--demo-accent); }
+#demo-annotation .demo-label-bg { fill: var(--demo-accent); rx: 8px; }
+#demo-annotation .demo-label-text {
+    fill: var(--demo-on-accent); font: 600 var(--demo-label-size) var(--demo-font); dominant-baseline: central;
+}
+
+#demo-caption {
+    position: fixed; right: 32px; bottom: 24px; z-index: 2147483000;
+    display: flex; align-items: center; gap: 12px; white-space: nowrap;
+    padding: 12px 26px; border-radius: 999px; pointer-events: none;
+    background: var(--demo-caption-bg); color: var(--demo-on-accent);
+    font: 600 var(--demo-caption-size)/1.4 var(--demo-font);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .3s ease, transform .3s ease;
+}
+#demo-caption::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--demo-caption-dot); }
+#demo-caption.show { opacity: 1; transform: none; }
+#demo-caption.success {
+    right: 50%; translate: 50% 0; font-size: var(--demo-success-size); padding: 16px 36px;
+    background: linear-gradient(135deg, var(--demo-success), var(--demo-success-dark));
+    box-shadow: 0 0 0 6px var(--demo-success-ring), 0 16px 40px rgba(4, 120, 87, .4);
+}
+#demo-caption.success::before { content: '✓'; width: auto; height: auto; background: none; }

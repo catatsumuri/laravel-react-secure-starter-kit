@@ -60,6 +60,17 @@ bin/playwright close
 - Stop everything with `vendor/bin/sail --profile playwright stop`.
 - The agent skill in `.ai/skills/playwright-cli` comes from the CLI itself. After bumping `@playwright/cli` and rebuilding the service, run `bin/update-playwright-skill`; it fetches the skill again and reapplies `scripts/playwright-skill.patch`, which holds all local changes.
 
+## Demo videos
+
+The `demo-video` agent skill records an annotated walkthrough of the app from a JSON scenario: highlight boxes, arrows, zoom, Japanese captions and a subtitle file. With the app, the Vite dev server and the `playwright` service running, and the seeded `test` account in place:
+
+```bash
+.ai/skills/demo-video/scripts/record.sh .ai/skills/demo-video/scenarios/login.json login
+.ai/skills/demo-video/scripts/to-gif.sh storage/playwright/demo/login/video.webm login-demo.gif
+```
+
+The output is in `storage/playwright/demo/login/`. See [the skill](.ai/skills/demo-video/SKILL.md) for the scenario format; the look is defined in `theme.css` next to it.
+
 ## Known limitation
 
 An account without an email address that forgets its password has no recovery path yet, because the self-service reset works by email only. An operator command for it is not implemented.

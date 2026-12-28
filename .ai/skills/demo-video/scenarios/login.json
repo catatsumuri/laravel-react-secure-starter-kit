@@ -1,0 +1,10 @@
+{
+    "start": "/",
+    "steps": [
+        { "action": "click", "target": { "role": "link", "name": "Log in" }, "note": "ここからログイン", "side": "bottom", "caption": "ログインする", "zoom": true, "waitForUrl": "**/login" },
+        { "action": "fill", "target": { "selector": "#login" }, "value": "test@example.com", "note": "test@example.com", "caption": "メールアドレスを入力", "zoom": true },
+        { "action": "fill", "target": { "selector": "#password" }, "value": "password", "note": "password", "caption": "パスワードを入力", "zoom": true },
+        { "action": "click", "target": { "selector": "[data-test=\"login-button\"]" }, "note": "クリック", "caption": "「Log in」ボタンを押す", "waitForUrl": "**/dashboard" },
+        { "action": "finish", "caption": "ダッシュボードに遷移しました" }
+    ]
+}
