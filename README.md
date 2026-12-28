@@ -58,7 +58,7 @@ bin/playwright close
 - Inside the browser the app is at `http://localhost/`, not port 8000.
 - The service shares the network of `laravel.test`. If `laravel.test` restarts and the browser gets "connection refused", run `vendor/bin/sail --profile playwright up -d --force-recreate --no-deps playwright`.
 - Stop everything with `vendor/bin/sail --profile playwright stop`.
-- The agent skill in `.ai/skills/playwright-cli` comes from `playwright-cli install --skills=agents`. Local changes are limited to `SKILL.md`: the Sail section, `allowed-tools` and the Installation section.
+- The agent skill in `.ai/skills/playwright-cli` comes from the CLI itself. After bumping `@playwright/cli` and rebuilding the service, run `bin/update-playwright-skill`; it fetches the skill again and reapplies `scripts/playwright-skill.patch`, which holds all local changes.
 
 ## Known limitation
 
